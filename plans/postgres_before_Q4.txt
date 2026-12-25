@@ -1,0 +1,21 @@
+GroupAggregate  (cost=12443.40..13443.60 rows=20 width=26) (actual time=118.377..135.081 rows=20.00 loops=1)
+  Group Key: w.id
+  Buffers: shared hit=772, temp read=368 written=369
+  ->  Sort  (cost=12443.40..12693.40 rows=100000 width=18) (actual time=114.314..124.399 rows=100000.00 loops=1)
+        Sort Key: w.id, te.parcel_id
+        Sort Method: external merge  Disk: 2944kB
+        Buffers: shared hit=772, temp read=368 written=369
+        ->  Hash Join  (cost=1.45..2087.57 rows=100000 width=18) (actual time=0.072..28.019 rows=100000.00 loops=1)
+              Hash Cond: (te.warehouse_id = w.id)
+              Buffers: shared hit=769
+              ->  Seq Scan on tracking_events te  (cost=0.00..1768.00 rows=100000 width=12) (actual time=0.030..10.179 rows=100000.00 loops=1)
+                    Buffers: shared hit=768
+              ->  Hash  (cost=1.20..1.20 rows=20 width=10) (actual time=0.024..0.026 rows=20.00 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                    Buffers: shared hit=1
+                    ->  Seq Scan on warehouses w  (cost=0.00..1.20 rows=20 width=10) (actual time=0.009..0.012 rows=20.00 loops=1)
+                          Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=130
+Planning Time: 1.276 ms
+Execution Time: 136.062 ms

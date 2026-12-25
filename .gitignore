@@ -1,0 +1,26 @@
+Виртуальные окружения и кэш Python
+.venv/
+venv/
+pycache/
+*.py[cod]
+*.pyo
+.pytest_cache/
+Секреты и локальные настройки
+.env
+.env.*
+!.env.example
+Локальные файлы баз данных SQLite
+db/.sqlite3
+db/.sqlite
+db/*.db
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+Сгенерированные объёмные CSV-датасеты (воспроизводятся через src/generate.py)
+data/.csv
+data/**/.csv
+Системные файлы и настройки IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

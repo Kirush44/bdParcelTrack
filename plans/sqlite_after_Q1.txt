@@ -1,0 +1,2 @@
+4|0|58|SEARCH tracking_events USING INDEX idx_tracking_events_parcel_time_id (parcel_id=?)
+18|0|0|USE TEMP B-TREE FOR ORDER BY

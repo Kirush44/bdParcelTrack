@@ -1,0 +1,10 @@
+Limit  (cost=0.42..23.51 rows=10 width=26) (actual time=0.085..0.145 rows=10.00 loops=1)
+  Buffers: shared hit=16
+  ->  Index Scan using idx_tracking_events_parcel_time_id on tracking_events  (cost=0.42..2708.89 rows=1173 width=26) (actual time=0.082..0.141 rows=10.00 loops=1)
+        Index Cond: (parcel_id = '1'::smallint)
+        Index Searches: 1
+        Buffers: shared hit=16
+Planning:
+  Buffers: shared hit=132
+Planning Time: 1.164 ms
+Execution Time: 0.175 ms

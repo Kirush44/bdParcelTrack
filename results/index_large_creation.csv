@@ -1,0 +1,5 @@
+engine,scale,events_count,index_num,statement,create_ms
+sqlite,large,100000,1,"CREATE INDEX idx_tracking_events_parcel_time_id ON tracking_events (parcel_id, event_time DESC, id DESC)",65.1923
+sqlite,large,100000,2,"CREATE INDEX idx_tracking_events_wh_parcel ON tracking_events (warehouse_id, parcel_id)",54.8946
+postgres,large,100000,1,"CREATE INDEX idx_tracking_events_parcel_time_id ON tracking_events (parcel_id, event_time DESC, id DESC)",92.3041
+postgres,large,100000,2,"CREATE INDEX idx_tracking_events_wh_parcel ON tracking_events (warehouse_id, parcel_id)",93.9747

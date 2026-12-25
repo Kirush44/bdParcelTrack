@@ -1,0 +1,8 @@
+Seq Scan on parcels  (cost=0.00..426.00 rows=16907 width=21) (actual time=0.012..2.564 rows=16907.00 loops=1)
+  Filter: (status = 'delivered'::text)
+  Rows Removed by Filter: 3093
+  Buffers: shared hit=176
+Planning:
+  Buffers: shared hit=69
+Planning Time: 0.289 ms
+Execution Time: 3.135 ms

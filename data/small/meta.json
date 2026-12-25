@@ -1,0 +1,13 @@
+{
+  "name": "small",
+  "seed": 42,
+  "counts": {
+    "customers": 500,
+    "warehouses": 20,
+    "parcels": 2000,
+    "tracking_events": 10000
+  },
+  "delivered_ratio": 0.8485,
+  "heavy_parcel_id": 1,
+  "heavy_parcel_events": 35
+}

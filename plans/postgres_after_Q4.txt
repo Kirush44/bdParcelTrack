@@ -1,0 +1,16 @@
+GroupAggregate  (cost=0.43..7550.67 rows=20 width=26) (actual time=19.256..86.212 rows=20.00 loops=1)
+  Group Key: w.id
+  Buffers: shared hit=100025
+  ->  Merge Join  (cost=0.43..6800.47 rows=100000 width=18) (actual time=0.037..75.663 rows=100000.00 loops=1)
+        Merge Cond: (te.warehouse_id = w.id)
+        Buffers: shared hit=100025
+        ->  Index Scan using idx_tracking_events_wh_parcel on tracking_events te  (cost=0.29..5537.98 rows=100000 width=12) (actual time=0.026..60.769 rows=100000.00 loops=1)
+              Index Searches: 1
+              Buffers: shared hit=100023
+        ->  Index Scan using warehouses_pkey on warehouses w  (cost=0.14..12.44 rows=20 width=10) (actual time=0.008..0.022 rows=20.00 loops=1)
+              Index Searches: 1
+              Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=180
+Planning Time: 1.140 ms
+Execution Time: 86.291 ms
